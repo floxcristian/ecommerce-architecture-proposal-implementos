@@ -1,0 +1,170 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+interface SidebarItem {
+  label: string;
+  slug?: string;
+  items?: SidebarItem[];
+}
+
+interface Props {
+  items: SidebarItem[];
+  currentPath: string;
+}
+
+const { items, currentPath } = Astro.props;
+
+// Función para verificar si un grupo contiene la página actual
+const containsCurrentPage = (items: SidebarItem[]): boolean => {
+  return items.some(item => {
+    if (item.slug && currentPath.includes(item.slug)) {
+      return true;
+    }
+    if (item.items) {
+      return containsCurrentPage(item.items);
+    }
+    return false;
+  });
+};
+
+// Función para verificar si es la página actual
+const isCurrentPage = (slug: string | undefined): boolean => {
+  if (!slug) return false;
+  const normalizedPath = currentPath.replace(/\/$/, '') || '/';
+  const normalizedSlug = slug.replace(/\/$/, '');
+  return normalizedPath === `/${normalizedSlug}` || normalizedPath === normalizedSlug;
+};
+---
+
+<ul class="sidebar-content">
+  {items.map((item) => (
+    <li>
+      {item.slug ? (
+        <!-- Elemento de enlace directo -->
+        <a 
+          href={`/${item.slug}/`} 
+          class={isCurrentPage(item.slug) ? 'current' : ''}
+          aria-current={isCurrentPage(item.slug) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ) : (
+        <!-- Grupo con subelementos -->
+        <details open={containsCurrentPage(item.items || [])}>
+          <summary>
+            <div class="group-label">
+              <Icon name="right-caret" size="1.25rem" />
+              <span>{item.label}</span>
+            </div>
+          </summary>
+          <Astro.self items={item.items || []} currentPath={currentPath} />
+        </details>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .sidebar-content {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sidebar-content li {
+    margin: 0;
+  }
+
+  .sidebar-content a {
+    display: block;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    border-radius: 0.375rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.4;
+    transition: color 0.2s, background-color 0.2s;
+  }
+
+  .sidebar-content a:hover {
+    color: var(--sl-color-white);
+    background-color: var(--sl-color-gray-6);
+  }
+
+  .sidebar-content a.current {
+    color: var(--sl-color-text-accent);
+    background-color: var(--sl-color-accent-low);
+    font-weight: 600;
+  }
+
+  details {
+    margin: 0;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .group-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    border-radius: 0.375rem;
+    transition: color 0.2s, background-color 0.2s;
+  }
+
+  .group-label:hover {
+    color: var(--sl-color-white);
+    background-color: var(--sl-color-gray-6);
+  }
+
+  .group-label [astro-icon="right-caret"] {
+    transition: transform 0.2s ease;
+    color: var(--sl-color-gray-4);
+  }
+
+  details[open] .group-label [astro-icon="right-caret"] {
+    transform: rotate(90deg);
+  }
+
+  /* Estilos para elementos anidados */
+  details ul {
+    padding-left: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  details ul a {
+    padding: 0.375rem 1rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+
+  details ul .group-label {
+    padding: 0.375rem 1rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 500;
+  }
+
+  /* Tema oscuro */
+  :global([data-theme='dark']) .sidebar-content a {
+    color: var(--sl-color-gray-3);
+  }
+
+  :global([data-theme='dark']) .group-label {
+    color: var(--sl-color-gray-2);
+  }
+
+  :global([data-theme='dark']) details ul a {
+    color: var(--sl-color-gray-4);
+  }
+</style>

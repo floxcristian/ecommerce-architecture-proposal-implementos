@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props {
+	id: string;
+	initial?: boolean;
+	class?: string;
+}
+const { id, initial, class: className } = Astro.props;
+const attributes: HTMLAttributes<'li'> = initial ? { 'data-initial': 'true' } : {};
+---
+
+<li role="presentation" class={className} {...attributes}>
+	<a href={`#${id}`} data-initial={initial}>
+		<slot />
+	</a>
+</li>
+
+<style>
+	a {
+		display: block;
+		text-decoration: none;
+		padding: 0.5rem 1rem;
+		border-radius: 0.25rem;
+		transition: all 0.2s ease;
+	}
+	
+	a:hover {
+		background-color: var(--sl-color-gray-6);
+	}
+	
+	a[aria-selected="true"] {
+		background-color: var(--sl-color-accent-low);
+		color: var(--sl-color-accent);
+		font-weight: 600;
+	}
+</style>

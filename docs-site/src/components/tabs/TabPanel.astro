@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props {
+	id: string;
+	initial?: boolean;
+}
+const { id, initial } = Astro.props;
+const attributes: HTMLAttributes<'div'> = initial ? { 'data-initial': 'true' } : {};
+---
+
+<div {id} {...attributes}>
+	<slot />
+</div>
+
+<style>
+	/*
+	Estos estilos evitan el cambio de diseño en la carga de la página.
+	No queremos ocultar todas las pestañas para siempre en caso de que JS nunca se cargue,
+	por lo que en su lugar las ocultamos inicialmente con una animación que salta
+	de oculto a visible después de 10s. Normalmente JS se ejecutará antes de
+	10s, momento en el cual dependeremos del atributo `hidden` y
+	desactivaremos la animación usando `role='tabpanel'`. Ambos atributos
+	son inyectados por el JS.
+	*/
+
+	div {
+		animation: tab-panel-appear 10s steps(2, jump-none) 1;
+	}
+
+	div[data-initial],
+	div[role='tabpanel'] {
+		animation: none;
+	}
+
+	@keyframes tab-panel-appear {
+		from {
+			display: none;
+		}
+	}
+</style>

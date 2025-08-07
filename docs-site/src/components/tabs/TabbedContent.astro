@@ -1,0 +1,162 @@
+---
+import TabListItem from './TabListItem.astro';
+
+export interface Props {
+	/**
+	 * Lista de contenido para las pestañas.
+	 */
+	tabs?: { label: string; id: string; initial?: boolean }[];
+	/** Habilitar estilos por defecto para la lista de pestañas y paneles. */
+	styled?: boolean;
+	/** Clases adicionales para aplicar a `.tab-list` y `.panels`. */
+	class?: string;
+}
+
+const { tabs, styled } = Astro.props as Props;
+---
+
+<tabbed-content>
+	<ul class:list={['tab-list', Astro.props.class, { 'tab-list--styled': styled }]}>
+		<slot name="tab-list">
+			{
+				tabs?.map((tab) => (
+					<TabListItem id={tab.id} initial={tab.initial}>
+						{tab.label}
+					</TabListItem>
+				))
+			}
+		</slot>
+	</ul>
+	<div class:list={['panels', Astro.props.class, { 'panels--styled': styled }]}>
+		<slot />
+	</div>
+</tabbed-content>
+
+<style>
+	.tab-list {
+		list-style: none;
+		padding: 0;
+	}
+	.tab-list--styled {
+		display: flex;
+		margin-top: -1px;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+	@media (min-width: 72em) {
+		.tab-list--styled {
+			justify-content: space-between;
+			margin-top: 0;
+			padding: 1px;
+		}
+	}
+
+	.panels--styled {
+		padding-left: 1px;
+		padding-right: 1px;
+	}
+</style>
+
+<script>
+	class Tabs extends HTMLElement {
+		readonly id = Math.floor(Math.random() * 10e10).toString(32);
+		count = 0;
+		TabStore: Set<HTMLElement>[] = [];
+		PanelStore: Set<HTMLElement>[] = [];
+
+		constructor() {
+			super();
+
+			// Obtener elementos y colecciones relevantes
+			const panels = this.querySelectorAll<HTMLElement>('.panels > [id]');
+			const tablist = this.querySelector('.tab-list')!;
+			const tabs = tablist.querySelectorAll('a');
+
+			// Agregar el rol tablist al primer <ul> en el contenedor .tabbed
+			tablist.setAttribute('role', 'tablist');
+
+			let initialTab = 0;
+
+			// Agregar semántica y quitar focusabilidad del usuario para cada pestaña
+			Array.prototype.forEach.call(tabs, (tab: HTMLElement, i: number) => {
+				tab.setAttribute('role', 'tab');
+				tab.setAttribute('id', this.id + 'tab' + this.count++);
+				tab.setAttribute('tabindex', '-1');
+				tab.parentElement?.setAttribute('role', 'presentation');
+				if (!this.TabStore[i]) this.TabStore.push(new Set());
+				this.TabStore[i].add(tab);
+				if ('initial' in tab.dataset && tab.dataset.initial !== 'false') initialTab = i;
+
+				// Manejar clics de pestañas para usuarios de mouse
+				const onClick = (e: MouseEvent) => {
+					e.preventDefault();
+					this.switchTab(tab, i);
+				};
+				tab.addEventListener('click', onClick);
+
+				// Manejar navegación por teclado
+				const onKeyDown = (e: KeyboardEvent) => {
+					if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+						e.preventDefault();
+						let newIndex = i;
+						if (e.key === 'ArrowLeft') {
+							newIndex = i === 0 ? tabs.length - 1 : i - 1;
+						} else if (e.key === 'ArrowRight') {
+							newIndex = i === tabs.length - 1 ? 0 : i + 1;
+						} else if (e.key === 'Home') {
+							newIndex = 0;
+						} else if (e.key === 'End') {
+							newIndex = tabs.length - 1;
+						}
+						this.switchTab(tabs[newIndex], newIndex);
+					}
+				};
+				tab.addEventListener('keydown', onKeyDown);
+			});
+
+			// Agregar semántica de panel de pestañas y ocultarlos todos
+			Array.prototype.forEach.call(panels, (panel: HTMLElement, i: number) => {
+				panel.setAttribute('role', 'tabpanel');
+				panel.setAttribute('tabindex', '-1');
+				panel.setAttribute('aria-labelledby', tabs[i].id);
+				panel.hidden = true;
+				if (!this.PanelStore[i]) this.PanelStore.push(new Set());
+				this.PanelStore[i].add(panel);
+			});
+
+			// Activar y revelar el panel de pestaña inicial
+			tabs[initialTab].removeAttribute('tabindex');
+			tabs[initialTab].setAttribute('aria-selected', 'true');
+			panels[initialTab].hidden = false;
+		}
+
+		// La función de cambio de pestañas
+		switchTab(newTab: HTMLElement, index: number) {
+			this.TabStore.forEach((store) =>
+				store.forEach((oldTab) => {
+					oldTab.removeAttribute('aria-selected');
+					oldTab.setAttribute('tabindex', '-1');
+				})
+			);
+			this.TabStore[index].forEach((newTab) => {
+				// Hacer que la pestaña activa sea enfocable por el usuario (tecla Tab)
+				newTab.removeAttribute('tabindex');
+				// Establecer el estado seleccionado
+				newTab.setAttribute('aria-selected', 'true');
+			});
+
+			this.PanelStore.forEach((store) =>
+				store.forEach((oldPanel) => {
+					oldPanel.hidden = true;
+				})
+			);
+			this.PanelStore[index].forEach((newPanel) => {
+				newPanel.hidden = false;
+			});
+
+			newTab.focus();
+		}
+	}
+
+	customElements.define('tabbed-content', Tabs);
+</script>

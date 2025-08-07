@@ -1,0 +1,318 @@
+/* Estilos mínimos para componentes específicos que no están en Starlight */
+
+/* Gradientes para las cards inspirados en la documentación oficial de Astro */
+/* Estilos base para todas las cards - gradiente naranja por defecto */
+.sl-flex.card {
+  border: 1px solid var(--sl-color-gray-5) !important;
+  padding: clamp(1rem, calc(0.125rem + 3vw), 2.5rem);
+  flex-direction: column;
+  gap: clamp(0.5rem, calc(0.125rem + 1vw), 1rem);
+  overflow: hidden;
+  position: relative;
+  /* Gradiente naranja muy sutil como Astro Docs */
+  background: linear-gradient(
+      225deg,
+      rgba(255, 138, 6, 0.1) 0%,
+      rgba(255, 179, 71, 0.05) 25%,
+      rgba(255, 217, 140, 0.015) 50%,
+      rgba(255, 255, 255, 0.02) 75%,
+      rgba(255, 255, 255, 0.01) 100%
+    ),
+    #ffffff !important;
+}
+
+/* Card 2 - Gradiente verde muy sutil */
+.sl-flex.card:nth-child(4n + 2) {
+  background: linear-gradient(
+      225deg,
+      rgba(34, 197, 94, 0.1) 0%,
+      rgba(74, 222, 128, 0.05) 25%,
+      rgba(134, 239, 172, 0.015) 50%,
+      rgba(255, 255, 255, 0.02) 75%,
+      rgba(255, 255, 255, 0.01) 100%
+    ),
+    #ffffff !important;
+}
+
+/* Card 3 - Gradiente azul muy sutil */
+.sl-flex.card:nth-child(4n + 3) {
+  background: linear-gradient(
+      225deg,
+      rgba(59, 130, 246, 0.1) 0%,
+      rgba(96, 165, 250, 0.05) 25%,
+      rgba(147, 197, 253, 0.015) 50%,
+      rgba(255, 255, 255, 0.02) 75%,
+      rgba(255, 255, 255, 0.01) 100%
+    ),
+    #ffffff !important;
+}
+
+/* Card 4 - Gradiente púrpura muy sutil */
+.sl-flex.card:nth-child(4n + 4) {
+  background: linear-gradient(
+      225deg,
+      rgba(168, 85, 247, 0.1) 0%,
+      rgba(196, 181, 253, 0.05) 25%,
+      rgba(221, 214, 254, 0.015) 50%,
+      rgba(255, 255, 255, 0.02) 75%,
+      rgba(255, 255, 255, 0.01) 100%
+    ),
+    #ffffff !important;
+}
+
+/* Estilos para contenido de las cards */
+.sl-flex.card h3 {
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+
+.sl-flex.card p {
+  color: var(--sl-color-gray-2);
+}
+
+/* Solo badges personalizados para métricas */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badge-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-info {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* Clases para métricas con colores semánticos */
+.metric-good {
+  color: #059669;
+  font-weight: 600;
+}
+
+.metric-warning {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.metric-bad {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Forzar sidebar visible en template splash */
+.sl-theme-dark nav[aria-label="Main"],
+.sl-theme-light nav[aria-label="Main"],
+nav[aria-label="Main"] {
+  display: block !important;
+}
+
+/* Asegurar que el layout mantenga el sidebar */
+body[data-has-sidebar] .page {
+  --sl-sidebar-width: 18.75rem;
+  grid-template-columns: var(--sl-sidebar-width) 1fr;
+}
+
+/* Mostrar sidebar en splash template */
+.sl-layout[data-has-sidebar] nav[aria-label="Main"] {
+  display: block !important;
+  position: sticky !important;
+  top: var(--sl-nav-height) !important;
+}
+
+/* Estilos para hero section en template doc que simule splash */
+.sl-container[data-has-hero] .hero {
+  text-align: center;
+  padding: 4rem 0;
+  max-width: none;
+}
+
+.sl-container[data-has-hero] .hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(
+    315deg,
+    var(--sl-color-text-accent) 25%,
+    var(--sl-color-text)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sl-container[data-has-hero] .hero .tagline {
+  font-size: 1.25rem;
+  color: var(--sl-color-gray-2);
+  margin-bottom: 2rem;
+  max-width: 54ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sl-container[data-has-hero] .hero .hero-image {
+  margin-bottom: 2rem;
+}
+
+.sl-container[data-has-hero] .hero .hero-image img {
+  max-width: 200px;
+  height: auto;
+}
+
+.sl-container[data-has-hero] .hero .hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Ajustar ancho del contenido principal para coincidir con Astro Docs */
+.sl-container {
+  max-width: 80rem !important; /* Ancho máximo como Astro Docs */
+  margin: 0 auto !important;
+  padding: 0 1.5rem !important;
+}
+
+/* Asegurar que el contenido principal tenga el espaciado correcto */
+main.sl-main {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Ajustar el contenedor del contenido */
+.sl-container > .sl-markdown-content,
+.sl-markdown-content {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Para páginas con hero section - espaciado como Astro Docs */
+.sl-container[data-has-hero] {
+  max-width: 80rem !important;
+  margin: 0 auto !important;
+  padding: 0 1.5rem !important;
+}
+
+/* Ajustar grid layout */
+.sl-layout {
+  max-width: none !important;
+}
+
+/* Hero section con espaciado balanceado */
+.sl-container[data-has-hero] .hero {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 4rem 0 !important; /* Solo padding vertical */
+  text-align: center;
+}
+
+/* Cards grid con ancho apropiado */
+.sl-card-grid {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Fondo exacto de Astro Docs usando el selector correcto */
+[data-has-hero] .main-pane {
+  /* Gradientes exactos de Astro Docs */
+  --cell-size: 3.5rem;
+  background: radial-gradient(var(--sl-color-purple-low), transparent 40%)
+      no-repeat -170vw -55vh / 250vw 250vh,
+    radial-gradient(closest-side, var(--sl-color-red-low), transparent)
+      no-repeat calc(100% + var(--cell-size) * 6) calc(var(--cell-size) * -7) /
+      calc(var(--cell-size) * 12) calc(var(--cell-size) * 19);
+}
+
+/* También aplicar a la clase específica que menciona Astro */
+.main-pane[data-has-hero] {
+  --cell-size: 3.5rem;
+  background: radial-gradient(var(--sl-color-purple-low), transparent 40%)
+      no-repeat -170vw -55vh / 250vw 250vh,
+    radial-gradient(closest-side, var(--sl-color-red-low), transparent)
+      no-repeat calc(100% + var(--cell-size) * 6) calc(var(--cell-size) * -7) /
+      calc(var(--cell-size) * 12) calc(var(--cell-size) * 19);
+}
+
+/* Selector más específico para asegurar que se aplique */
+.sl-layout[data-has-hero] .main-pane {
+  --cell-size: 3.5rem;
+  background: radial-gradient(var(--sl-color-purple-low), transparent 40%)
+      no-repeat -170vw -55vh / 250vw 250vh,
+    radial-gradient(closest-side, var(--sl-color-red-low), transparent)
+      no-repeat calc(100% + var(--cell-size) * 6) calc(var(--cell-size) * -7) /
+      calc(var(--cell-size) * 12) calc(var(--cell-size) * 19);
+}
+
+/* Grid decorativo en el hero */
+.grid-bg {
+  z-index: -1;
+  position: absolute;
+  content: "";
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      var(--sl-color-white) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--sl-color-white) 1px, transparent 1px);
+  background-position: right -1px;
+  background-size: 23px 23px;
+  -webkit-mask-image: radial-gradient(
+    circle at 100% 0%,
+    white,
+    transparent 65%
+  );
+  mask-image: radial-gradient(circle at 100% 0%, white, transparent 65%);
+  opacity: 0.05;
+}
+
+/* Forzar la aplicación del background con !important si es necesario */
+body[data-has-hero] .main-pane,
+[data-has-hero] main.sl-main {
+  --cell-size: 3.5rem !important;
+  background: radial-gradient(var(--sl-color-purple-low), transparent 40%)
+      no-repeat -170vw -55vh / 250vw 250vh,
+    radial-gradient(closest-side, var(--sl-color-red-low), transparent)
+      no-repeat calc(100% + var(--cell-size) * 6) calc(var(--cell-size) * -7) /
+      calc(var(--cell-size) * 12) calc(var(--cell-size) * 19) !important;
+}
+
+/* Remover estilos anteriores que no coinciden */
+body::before {
+  display: none;
+}
+
+body {
+  background: var(--sl-color-bg);
+}
+
+/* Mantener layout normal */
+.sl-layout {
+  position: relative;
+  background: transparent;
+}
+
+main.sl-main {
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Cards ya están estilizadas arriba con los estilos de Astro Docs */

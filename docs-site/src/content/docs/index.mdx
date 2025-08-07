@@ -1,0 +1,122 @@
+---
+title: Arquitectura Ecommerce
+description: Arquitectura moderna de e-commerce con microservicios y tecnologías cloud-native
+template: doc
+tableOfContents: false
+hero:
+  title: "Ecommerce Docs"
+  tagline: Guías, recursos y referencias de API para ayudarte a entender el funcionamiento de Ecommerce Implementos
+  image:
+    file: ../../assets/logo-abstract.png
+  actions:
+    - text: Ver Stack Tecnológico
+      link: /tech-stack/
+      icon: rocket
+      variant: primary
+    - text: Decisiones Técnicas
+      link: /tech-decisions/monitoring-tools/
+      icon: right-arrow
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<div class="grid-bg"></div>
+
+## 🎯 Objetivo del Proyecto
+
+Esta documentación presenta una **arquitectura completa de e-commerce** diseñada con tecnologías modernas, enfocada en **escalabilidad**, **rendimiento** y **optimización de costos**.
+
+<CardGrid>
+  <Card title="🏗️ Arquitectura Moderna" icon="rocket">
+    Microservicios con **NestJS**, **Angular**, **Kubernetes** y **Docker** para
+    máxima escalabilidad.
+  </Card>
+  <Card title="☁️ Cloud-Native" icon="random">
+    Desplegado en **Google Cloud Platform** con estrategias híbridas para
+    optimización de costos.
+  </Card>
+  <Card title="💰 ROI Optimizado" icon="star">
+    Análisis detallado de **TCO** y decisiones técnicas que generan **35-85% de
+    ahorro** vs alternativas.
+  </Card>
+  <Card title="📊 Monitoreo Avanzado" icon="laptop">
+    Stack completo de observabilidad con **Prometheus**, **Grafana** y
+    herramientas modernas.
+  </Card>
+</CardGrid>
+
+## 📋 Resumen Ejecutivo
+
+### Stack Tecnológico Principal
+
+| Área                | Tecnologías                  | Justificación                      |
+| ------------------- | ---------------------------- | ---------------------------------- |
+| **Frontend**        | NX Monorepo + Angular        | Escalabilidad y mantenibilidad     |
+| **Backend**         | NX + NestJS + Microservicios | Arquitectura desacoplada           |
+| **Infraestructura** | GCP + Kubernetes + Docker    | Cloud-native y escalable           |
+| **Orquestación**    | Traefik + cert-manager       | Automatización SSL y routing       |
+| **CI/CD**           | GitHub Actions + Helm        | GitOps y despliegues automatizados |
+| **Observabilidad**  | Prometheus + Grafana + Loki  | Monitoreo completo                 |
+
+### 💡 Decisiones Clave
+
+- **Cloudflare Pro** para CDN: **75-85% ahorro** vs Google Cloud CDN
+- **Prometheus on-premises**: **35% más barato** que DataDog
+- **BullMQ** para colas: Rendimiento superior con Redis
+- **Traefik** como reverse proxy: **80% reducción** en configuración
+
+### 🎯 Subdominios y Arquitectura
+
+#### Desarrollo
+
+- `dev.implementos.cl` - Frontend principal
+- `admin.dev.implementos.cl` - Panel administrativo
+- `api.dev.implementos.cl` - API Gateway
+- `traefik.dev.implementos.cl` - Dashboard Traefik
+
+#### Producción
+
+- `implementos.cl` - Frontend principal
+- `admin.implementos.cl` - Panel administrativo
+- `api.implementos.cl` - API Gateway
+- `traefik.implementos.cl` - Dashboard Traefik
+
+> 🌥️ **Todos los subdominios pasan por Cloudflare** con WAF, caché, y protección DDoS activados.
+
+## 🚀 Beneficios Clave
+
+### Para el Negocio
+
+- **Reducción de costos operativos**: 35-85% según el componente
+- **Tiempo de carga mejorado**: 40-60% más rápido
+- **Escalabilidad automática**: Crecimiento sin reescribir código
+- **Disponibilidad alta**: 99.9% uptime garantizado
+
+### Para el Equipo de Desarrollo
+
+- **DevOps simplificado**: Configuración declarativa con Helm
+- **CI/CD automatizado**: Despliegues sin downtime
+- **Monitoreo proactivo**: Alertas inteligentes y dashboards
+- **Debugging eficiente**: Trazas distribuidas y logs centralizados
+
+## 📚 Navegación Rápida
+
+<CardGrid>
+  <Card title="🛠️ Decisiones Técnicas" icon="puzzle">
+    Análisis detallados de cada tecnología seleccionada con comparativas TCO.
+    [Ver Decisiones →](/tech-decisions/monitoring-tools/)
+  </Card>
+  <Card title="💰 Análisis Financiero" icon="heart">
+    ROI detallado y proyecciones de ahorro por componente tecnológico. [Ver TCO
+    →](/financial/tco-analysis/)
+  </Card>
+  <Card title="🚀 Plan de Implementación" icon="rocket">
+    Roadmap detallado con métricas de éxito y cronograma de despliegue. [Ver
+    Plan →](/implementation/deployment-plan/)
+  </Card>
+  <Card title="📊 Stack Completo" icon="document">
+    Descripción detallada de cada componente y su integración. [Ver Stack
+    →](/tech-stack/)
+  </Card>
+</CardGrid>
